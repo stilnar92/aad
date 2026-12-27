@@ -1,0 +1,4 @@
+# Profiles describe your own projects and stay on your computer
+profiles/*.md
+!profiles/_template.md
+.DS_Store
