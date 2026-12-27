@@ -7,7 +7,50 @@ An agent fills in whatever the task leaves out. So you and the agent first prepa
 1. **Spec, with you.** Each stage leaves a file, a script checks it, and only you can drop a stage. No production code, only throwaway prototypes.
 2. **Run, without you.** A coordinator works from the approved document, parks what the document does not answer, and leaves a report. Only you accept the result.
 
-The ideas behind it: [How I work with AI agents](https://ilnar.xyz/en/articles/ai-agents-process) ([in Russian](https://ilnar.xyz/articles/ai-agents-process)).
+## Why
+
+A small fix can be requested in one sentence. A new feature cannot: the agent runs into questions, and if you are not around, it picks the answers itself. They are often reasonable, but not the ones you would have picked. Telling it to "think it through first" is not enough either: in early attempts the agent silently dropped parts of the preparation and went straight to the next step.
+
+## The ideas behind it
+
+Most of these were around long before AI; here they are applied to a new kind of worker.
+
+- **Delegate implementation, not understanding.** The main principle; the others follow from it. If you don't understand how a solution works and why it was chosen, you can't judge it, or fix it when it breaks. So the agent shows you the result of every stage, not just the finished code.
+- **First understand what really happens.** Expensive mistakes often appear before any code, when people understand the same word differently or forget that something can fail. A colleague asks when a word seems odd; an agent may pick one meaning and move on. Hence Event Storming and a shared glossary.
+- **Don't argue about what can be measured.** A model's confident answer about speed or limits is a guess. If a choice depends on it, run a small experiment and look at the numbers.
+- **Cheap decisions for the agent, expensive ones for you.** Names and the inside of a module are easy to change, so the agent decides and writes it down. The data schema, permissions, money and anything hard to reverse stay with you. If it's unclear, the decision counts as expensive. Questions come one at a time.
+- **A solution should survive an argument.** The first option a model suggests usually sounds convincing. The Rule of Three: if you can't think of three ways a plan can fail, you haven't thought it through.
+- **Important rules are checked by a machine.** An agent may follow a request in the instructions, or miss it. A test, a linter rule or a script is stronger.
+- **Trust evidence, not a confident tone.** A fact needs a source, a finished task needs the output of a real run, and code needs a reviewer who did not write it. Several models agreeing is not proof: they can all make the same mistake.
+
+## How it works
+
+### Preparation
+
+1. **Every stage leaves a file.** The agent opens it on your screen and waits. Silence is not approval. Only you can drop a stage, and your words and the date are recorded.
+2. **Research comes before the choice of a stack.** First the limits (size, speed, price, licence), then at least two options, then prototypes of the hardest part. The result that rules an option out is written down before the experiment. Prototypes never become production code.
+3. **Criteria can be checked.** "Works correctly" is not good enough: a criterion needs a command or a scenario, and a result that a faulty version would not produce.
+4. **Advisers from other providers** look for what is missing in the drafts, if you allowed it. The agent checks their points against the code; expensive choices still come to you.
+5. **A fresh pair of eyes.** An agent that hasn't seen the conversation reads the document and says where it would have to guess. While a blocking issue is open, the document can't be approved.
+6. **Approval is tied to the files.** The script stores their checksums; a later edit cancels the approval.
+
+### The run
+
+The order is fixed: a working state, the contract between the parts, one end-to-end scenario, and only then everything else, in parallel where possible. Tests come first. When the document has no answer:
+
+| Situation | What the agent does |
+|---|---|
+| Easy to undo, agreed behaviour stays the same | Picks the simplest option and writes it down |
+| Irreversible, or changes agreed behaviour | Sets the task aside and takes the next independent one |
+| The document is wrong | Leaves it unchanged, records the evidence, sets aside what it affects |
+| Two attempts failed | Asks an adviser that did not write the code |
+| The third attempt failed | Sets the task aside and describes what it tried |
+
+At the end every criterion is checked again, and an agent that did not write the code reviews it. `Critical` adds a security review and a test of the tests, and always stops before the merge.
+
+### Afterwards
+
+What was missed becomes a test, a linter rule or, as a last resort, a line in the instructions. Rules, decisions and diagrams that are still true move to the project docs; the task folder goes away, so the next agent doesn't take an old specification for the truth.
 
 ## Commands
 
