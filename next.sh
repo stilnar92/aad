@@ -4,6 +4,7 @@
 #   next.sh list [dir]        every unfinished task of the repo, one line each
 #   next.sh session           SessionStart hook: reminds about unfinished tasks
 # Fields: task | step | start | why.  start: auto = do it without asking for the command; ask = the user must say so first
+# States and results are English; the Russian words of older documents are understood too.
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
 date_re='[0-9]{4}-[0-9]{2}-[0-9]{2}'
@@ -41,20 +42,20 @@ next() {
   fi
 
   if [ -f "$dir/run.md" ]; then
-    state=$(sed -nE 's/^- Состояние:[[:space:]]*//p' "$dir/run.md" | head -1)
+    state=$(sed -nE 's/^- (State|Состояние):[[:space:]]*//p' "$dir/run.md" | head -1)
     case $state in
-      завершено*)
+      finished*|завершено*)
         if [ ! -s "$dir/report.md" ]; then say run ask "the run says it is finished, but there is no report"
         elif field report.md accepted | grep -qE "[0-9a-f]{7,40}.*$date_re"; then after_acceptance
         else
-          result=$(sed -nE 's/^\*\*Итог:\*\*[[:space:]]*//p' "$dir/report.md" | head -1 | tr '|' '/' | cut -c1-80)
+          result=$(sed -nE 's/^\*\*(Result|Итог):\*\*[[:space:]]*//p' "$dir/report.md" | head -1 | tr '|' '/' | cut -c1-80)
           case $result in
-            "готово частично"*|остановлено*) say accept ask "the run ended with open points (report.md) and is not accepted yet" ;;
+            "partly done"*|stopped*|"готово частично"*|остановлено*) say accept ask "the run ended with open points (report.md) and is not accepted yet" ;;
             *) say accept ask "the run is finished and not accepted yet" ;;
           esac
         fi
         return ;;
-      идёт*) say run ask "a run was started and not finished; if no session works on it now, it can be resumed"; return ;;
+      "in progress"*|идёт*) say run ask "a run was started and not finished; if no session works on it now, it can be resumed"; return ;;
     esac
     [ -n "$stage" ] || "$here/check.sh" run "$dir" >/dev/null 2>&1 || stage=10
     if [ -n "$stage" ]; then say spec auto "the run is paused and the document changed: finish stage $stage and approve again"

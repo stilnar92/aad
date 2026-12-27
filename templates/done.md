@@ -1,11 +1,11 @@
-# {{ID}}: {{название}}
+# {{ID}}: {{title}}
 
-commit: {{принятый commit; или "отменена"}}
-accepted: {{дата}}
+commit: {{the accepted commit; or "cancelled"}}
+accepted: {{date}}
 full:
 
-**Зачем:** {{1-2 строки}}
-**Что получилось:** {{1-3 строки}}
-**Где описано теперь:** {{ссылки на документы}}
-**Знания:** {{K-.. или "нет"}}
-**Отложено:** {{куда записано; или "ничего"}}
+**Why:** {{1-2 lines}}
+**What came out:** {{1-3 lines}}
+**Described now in:** {{links to the documents}}
+**Knowledge:** {{K-.. or "none"}}
+**Postponed:** {{where it is recorded; or "nothing"}}

@@ -1,50 +1,50 @@
-# Настройка проекта: {{название}}
+# Project setup: {{name}}
 
-Всё, что нужно агенту любого провайдера, чтобы начать работу. **Значений секретов здесь нет**, только имена.
-Статус в последней колонке: `ok` (проверено командой) или `missing: T-03` (какая задача ждёт).
+Everything an agent of any provider needs to start. **No secret values here**, only names.
+Status in the last column: `ok` (checked with a command) or `missing: T-03` (the task that waits for it).
 
-secrets: {{имя проекта в Keychain, например shop; или none}}
+secrets: {{project name in the Keychain, for example shop; or none}}
 
-## Инструменты и библиотеки
+## Tools and libraries
 <!-- aad:tools -->
-| Что | Версия | Как установить | Команда проверки | Статус |
+| What | Version | How to install | Check command | Status |
 |---|---|---|---|---|
 | {{node}} | {{22}} | {{...}} | {{node -v}} | {{ok}} |
 
-## Команды проекта
+## Project commands
 <!-- aad:commands -->
-| Действие | Команда | Статус |
+| Action | Command | Status |
 |---|---|---|
-| {{установить, запустить, тесты, линтер, сборка, тестовые данные}} | {{...}} | {{ok}} |
+| {{install, start, tests, linter, build, test data}} | {{...}} | {{ok}} |
 
-## Сервисы, домены, адреса
+## Services, domains, addresses
 <!-- aad:services -->
-| Что | Среда (local / test / prod) | Адрес | Как проверить | Статус |
+| What | Environment (local / test / prod) | Address | How to check | Status |
 |---|---|---|---|---|
 | {{...}} | {{...}} | {{...}} | {{...}} | {{ok}} |
 
-## Серверы и доступы
+## Servers and access
 <!-- aad:access -->
-| Куда | Среда | Как подключиться (ssh-алиас, CLI; без ключей) | Что агенту можно | Статус |
+| Where | Environment | How to connect (ssh alias, CLI; no keys) | What the agent may do | Status |
 |---|---|---|---|---|
-| {{...}} | {{...}} | {{...}} | {{только чтение логов}} | {{ok}} |
+| {{...}} | {{...}} | {{...}} | {{read logs only}} | {{ok}} |
 
-## Тестовые пользователи
+## Test users
 <!-- aad:accounts -->
-| Роль | Среда | Логин | Имя секрета с паролем | Что может | Статус |
+| Role | Environment | Login | Name of the password secret | What they can do | Status |
 |---|---|---|---|---|---|
-| {{админ}} | {{test}} | {{...}} | {{ADMIN_PASSWORD}} | {{...}} | {{ok}} |
+| {{admin}} | {{test}} | {{...}} | {{ADMIN_PASSWORD}} | {{...}} | {{ok}} |
 
-## Секреты
+## Secrets
 <!-- aad:secrets -->
-| Имя | Среда | Для чего | Где взять | Статус |
+| Name | Environment | What for | Where to get it | Status |
 |---|---|---|---|---|
 | {{ADMIN_PASSWORD}} | {{test}} | {{...}} | {{...}} | {{ok}} |
 
-## Куда переносить документы
-Заполняется при первом `/aad archive`. Пути от корня репозитория. `behaviour`: один файл, как система работает сейчас. `decisions` и `architecture`: файл, папка или `none`.
+## Where documents go
+Filled in at the first `/aad archive`. Paths from the repo root. `behaviour`: one file, how the system works now. `decisions` and `architecture`: a file, a folder or `none`.
 <!-- aad:docs-map -->
-| Что | Куда |
+| What | Where |
 |---|---|
 | behaviour | - |
 | decisions | - |

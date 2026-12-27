@@ -1,16 +1,16 @@
-# Проверка безопасности: {{ID}}
+# Security review: {{ID}}
 
-commit: {{полный sha проверенного commit}}
-open: {{число открытых замечаний important и blocking}}
+commit: {{full sha of the reviewed commit}}
+open: {{number of open important and blocking findings}}
 
-## Угрозы из design.md
-| ID | Где защита в коде | Тест, который падает без неё | Результат |
+## Threats from design.md
+| ID | Where the code protects | Test that fails without it | Result |
 |---|---|---|---|
 | TH-01 | {{...}} | {{...}} | {{...}} |
 
-## Новые замечания
-| Серьёзность | Место | Как использовать уязвимость | Что сделано |
+## New findings
+| Severity | Place | How it could be exploited | What was done |
 |---|---|---|---|
 
-## Кто проверял и чего не проверил
+## Who reviewed and what was not reviewed
 {{...}}

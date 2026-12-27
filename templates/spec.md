@@ -1,81 +1,81 @@
-# {{ID}}: {{название}}
+# {{ID}}: {{title}}
 
 mode: {{Fast | Standard | Critical}}
-flow: {{как в stages.md}}
-base: {{hotfix: commit, который сейчас в production; иначе -}}
-finish: {{где агенты останавливаются; что разрешено: push, PR, merge, deploy}}
-allow: {{none, или через запятую: push, pr, merge, deploy, force-push; это читает guard.sh}}
-shared: {{общие файлы, их меняет только координатор: контракт API, миграции, глоссарий, lock-файл; или none}}
-reviewers: {{claude, codex, opencode, agy; все из advisers: в stages.md}}
-executors: {{кто может писать код: claude, codex, opencode, agy; роль каждой задачи, например "hard: T-01, T-02; clear: остальные"}}
-external-code: {{кому можно передавать код и кто это разрешил, или "нельзя"}}
+flow: {{as in stages.md}}
+base: {{hotfix: the commit now in production; otherwise -}}
+finish: {{where the agents stop; what is allowed: push, PR, merge, deploy}}
+allow: {{none, or separated by commas: push, pr, merge, deploy, force-push; guard.sh reads this}}
+shared: {{shared files that only the coordinator changes: API contract, migrations, glossary, lock file; or none}}
+reviewers: {{claude, codex, opencode, agy; everyone from advisers: in stages.md}}
+executors: {{who may write code: claude, codex, opencode, agy; the role of each task, for example "hard: T-01, T-02; clear: the rest"}}
+external-code: {{who may receive the code and who allowed it, or "not allowed"}}
 
-## Проблема, цель, пользователи [Fast]
+## Problem, goal, users [Fast]
 <!-- aad:problem -->
 {{...}}
 
-## Границы: делаем, не делаем, не трогаем [Fast]
+## Scope: what we do, do not do, do not touch [Fast]
 <!-- aad:scope -->
 {{...}}
 
-## Контекст
+## Context
 <!-- aad:context -->
-{{главные факты; ссылки на context.md, event-storming.md, domain.md}}
+{{the main facts; links to context.md, event-storming.md, domain.md}}
 
-## Поведение
+## Behaviour
 <!-- aad:behaviour -->
-{{правила, состояния, ошибки, примеры с данными; ссылка на behaviour.md}}
+{{rules, states, errors, examples with data; link to behaviour.md}}
 
-## Критерии приёмки [Fast]
+## Acceptance criteria [Fast]
 <!-- aad:criteria -->
-| ID | Поведение | Точная проверка | Ожидаемый результат |
+| ID | Behaviour | Exact check | Expected result |
 |---|---|---|---|
-| AC-01 | {{...}} | {{команда или сценарий}} | {{...}} |
+| AC-01 | {{...}} | {{command or scenario}} | {{...}} |
 
-## Дизайн
+## Design
 <!-- aad:design -->
-{{контракты, данные, решения и причины; ссылка на design.md}}
+{{contracts, data, decisions and reasons; link to design.md}}
 
-## Права на решения [Fast]
+## Decision rights [Fast]
 <!-- aad:rights -->
-- Решают сами: {{...}}
-- Решают и записывают в журнал: {{...}}
-- Запрещено: {{...}}
+- Decide alone: {{...}}
+- Decide and log: {{...}}
+- Forbidden: {{...}}
 
-## Неизвестное
+## Unknowns
 <!-- aad:unknowns -->
-| ID | Вопрос | Решение по умолчанию | Что его опровергнет | Обратимо? |
+| ID | Question | Default | What would disprove it | Reversible? |
 |---|---|---|---|---|
-| U-01 | {{...}} | {{...}} | {{...}} | {{да / нет}} |
+| U-01 | {{...}} | {{...}} | {{...}} | {{yes / no}} |
 
-## Задачи
+## Tasks
 <!-- aad:tasks -->
-| ID | Результат | Модули | После | Критерии | Где тест | Проверка |
+| ID | Result | Modules | After | Criteria | Where the test goes | Check |
 |---|---|---|---|---|---|---|
 | T-01 | {{...}} | {{api/orders}} | - | AC-01 | {{...}} | {{...}} |
 
-## Окружение [Fast]
+## Environment [Fast]
 <!-- aad:environment -->
-| ID | Команда | Фактический результат |
+| ID | Command | Actual result |
 |---|---|---|
 | E-01 | {{...}} | {{...}} |
 
-Инструменты, доступы, тестовые пользователи и имена секретов: `tasks/SETUP.md`
+Tools, access, test users and names of secrets: `tasks/SETUP.md`
 
-## Документация
+## Documentation
 <!-- aad:docs -->
-| Документ | Что должно измениться | Задача |
+| Document | What must change | Task |
 |---|---|---|
-| {{README.md; или вместо таблицы "никакая: причина"}} | {{...}} | {{T-01}} |
+| {{README.md; or instead of the table "none: reason"}} | {{...}} | {{T-01}} |
 
-## Выпуск [hotfix: обязательно, с командой отката]
+## Release [hotfix: required, with the rollback command]
 <!-- aad:release -->
-{{куда и как выпускаем; команда; проверка после выпуска (адрес, что должно ответить); команда отката; сколько наблюдаем; или "не выпускаем: причина"}}
+{{where and how we release; command; check after the release (address, expected response); rollback command; how long we watch; or "not released: reason"}}
 
-## Лимиты и остановка
+## Limits and stopping
 <!-- aad:limits -->
-{{попытки: 3; параллельных агентов; время; всего запусков агентов и рецензентов; деньги, если есть платные сервисы; когда остановиться}}
+{{attempts: 3; parallel agents; time; total launches of agents and reviewers; money, if there are paid services; when to stop}}
 
-## Откат и определение готовности
+## Rollback and definition of done
 <!-- aad:done -->
 {{...}}

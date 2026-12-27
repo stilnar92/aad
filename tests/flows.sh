@@ -153,7 +153,7 @@ finished() {
 | architecture | none |" >> "$d/../SETUP.md"
   echo "accepted: $sha; \"ok\", $today" > "$d/report.md"; echo released > "$d/release.md"
   { echo "confirmed: \"yes, clean it\", $today"; echo "cancelled: -"
-    s moves "| Файл | Решение | Что |
+    s moves "| File | Decision | What |
 |---|---|---|
 | mockups/ | drop: in the code | screens |
 $(cd "$d" && for f in [!a]*.md; do echo "| $f | move -> docs/now.md | rules |"; done)"; s postponed nothing; } > "$d/archive.md"

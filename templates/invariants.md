@@ -1,14 +1,14 @@
-# Что не должно измениться: {{ID}}
+# What must not change: {{ID}}
 
-## Инварианты
+## Invariants
 <!-- aad:invariants -->
-| ID | Что остаётся прежним | Как это наблюдать (вход и выход, контракт, данные, скорость) | Тест есть или пробел |
+| ID | What stays the same | How to observe it (input and output, contract, data, speed) | Test or gap |
 |---|---|---|---|
-| I-01 | {{...}} | {{...}} | {{файл теста, или "пробел: тест в T-01"}} |
+| I-01 | {{...}} | {{...}} | {{test file, or "gap: test in T-01"}} |
 
-## Что меняется намеренно
+## What changes on purpose
 <!-- aad:allowed -->
-{{внутренняя структура, имена, версии зависимостей; допустимое отклонение скорости; или "только внутренняя структура"}}
+{{internal structure, names, dependency versions; allowed difference in speed; or "internal structure only"}}
 
-## Известные ошибки, которые сохраняем
-{{странное поведение, на которое кто-то может опираться; или "не нашли"}}
+## Known bugs that stay
+{{odd behaviour somebody may rely on; or "none found"}}

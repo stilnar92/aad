@@ -27,7 +27,7 @@ hooks:
 
 **Then the limits.** Before `spec` and `run`: `bash $AAD/limits.sh --leader <claude|codex|opencode|agy, the one you are>`. It shows who has quota left. Show the table to the user in one or two lines. Other providers advise at every stage: `references/advisers.md`. Every launch of an agent has a role that sets its model and effort: `references/agents.md`, "Roles".
 
-The task directory is `tasks/<ID>/` in the project, unless the repo has its own convention. Write documents in Russian unless the user asks otherwise; keep the `<!-- aad:... -->` markers, `check.sh` reads them.
+The task directory is `tasks/<ID>/` in the project, unless the repo has its own convention. Write documents in English unless the user or the project asks for another language. In any language keep the `<!-- aad:... -->` markers, field names, statuses, the lines `- State:` and `**Result:**` with their values, and `not released:` in English: the scripts read them. Documents started in Russian stay valid; do not translate them.
 
 ## What comes next
 The user does not have to remember the commands or their order. `bash $AAD/next.sh <task-dir>` reads the state from the files; `next.sh list` shows every unfinished task of the repo. The line is `task | step | start | why`.

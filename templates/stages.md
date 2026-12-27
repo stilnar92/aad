@@ -1,19 +1,19 @@
-# Этапы: {{ID}}
+# Stages: {{ID}}
 
 mode: Standard
 flow: {{new | existing | bugfix | refactor | hotfix | spike}}
-profile: {{имя файла из profiles/ без .md, или none; подсказывает profile.sh}}
+profile: {{file name from profiles/ without .md, or none; profile.sh tells it}}
 ui: {{yes | no}}
-research: {{project | task | none: причина}}
-advisers: {{codex, agy, opencode: кому можно показывать код, без ведущего агента; или none: причина}}
+research: {{project | task | none: reason}}
+advisers: {{codex, agy, opencode: who may see the code, without the leading agent; or none: reason}}
 diagrams: excalidraw
-confirmed: {{слова пользователя, дата}}
-question: {{spike: вопрос и лимит времени; иначе -}}
-docs-due: {{hotfix: ГГГГ-ММ-ДД, не позже чем через день; иначе -}}
+confirmed: {{the user's words, date}}
+question: {{spike: the question and the time limit; otherwise -}}
+docs-due: {{hotfix: YYYY-MM-DD, at most one day away; otherwise -}}
 
-Статус: `pending`, `done` или `skipped`. Для `skipped` нужны слова пользователя и дата ГГГГ-ММ-ДД.
+Status: `pending`, `done` or `skipped`. `skipped` needs the user's words and a date YYYY-MM-DD.
 
-| Этап | Статус | Файл | Пропуск одобрен пользователем (его слова, дата) |
+| Stage | Status | File | Skipping approved by the user (their words, date) |
 |---|---|---|---|
 | 01 | pending | stages.md | |
 | 02 | pending | context.md | |

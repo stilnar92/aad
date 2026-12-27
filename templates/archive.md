@@ -1,16 +1,16 @@
-# Архив: {{ID}}
+# Archive: {{ID}}
 
-confirmed: {{слова пользователя, дата ГГГГ-ММ-ДД}}
-cancelled: {{если задачу отменили: слова пользователя, дата; иначе -}}
+confirmed: {{the user's words, date YYYY-MM-DD}}
+cancelled: {{if the task was cancelled: the user's words, date; otherwise -}}
 
-## Куда уходит каждый файл
-Решение: `move -> <путь от корня репозитория>` (несколько через запятую) или `drop: <причина>`. Папка целиком: имя с `/` в конце.
+## Where each file goes
+Decision: `move -> <path from the repo root>` (several separated by commas) or `drop: <reason>`. A whole folder: its name with `/` at the end.
 <!-- aad:moves -->
-| Файл или папка | Решение | Что переносим или что теряем |
+| File or folder | Decision | What is moved or what is lost |
 |---|---|---|
 | {{behaviour.md}} | {{move -> docs/...}} | {{...}} |
-| {{mockups/}} | {{drop: экраны уже в коде}} | {{...}} |
+| {{mockups/}} | {{drop: the screens are in the code}} | {{...}} |
 
-## Отложенное
+## Postponed
 <!-- aad:postponed -->
-{{что из report.md осталось несделанным и где это теперь: новая задача, K-..; или "ничего"}}
+{{what report.md left undone and where it is now: a new task, K-..; or "nothing"}}

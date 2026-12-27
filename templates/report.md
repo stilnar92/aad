@@ -1,64 +1,64 @@
-# Отчёт: {{ID}}
+# Report: {{ID}}
 
-**Итог:** {{готово | готово частично | остановлено}}
-**Версия:** {{ветка, commit}} · **Остановились на:** {{finish из spec.md}}
-**От тебя нужно:** {{одно действие или "ничего"}}
+**Result:** {{done | partly done | stopped}}
+**Version:** {{branch, commit}} · **Stopped at:** {{finish from spec.md}}
+**Needed from you:** {{one action or "nothing"}}
 
 accepted:
-<!-- Заполняется после приёмки: commit, слова пользователя, дата -->
+<!-- Filled in after acceptance: commit, the user's words, date -->
 released:
-<!-- Пусто, если есть release.md. Иначе: "не нужно", слова пользователя, дата -->
+<!-- Empty if release.md exists. Otherwise: "not needed", the user's words, date -->
 learned:
-<!-- После /aad learn: дата; или "не нужно", слова пользователя, дата -->
+<!-- After /aad learn: date; or "not needed", the user's words, date -->
 
-## Что изменилось для пользователя
+## What changed for the user
 {{...}}
 
-## Критерии
-| ID | Результат | Доказательство (команда, вывод, скриншот) |
+## Criteria
+| ID | Result | Evidence (command, output, screenshot) |
 |---|---|---|
 
-## Решения, принятые без тебя
-| Решение | Почему | Как отменить |
+## Decisions made without you
+| Decision | Why | How to undo |
 |---|---|---|
 
-## Отложено
-| Что | Почему | Что нужно, чтобы продолжить |
+## Postponed
+| What | Why | What is needed to continue |
 |---|---|---|
 
-## Ревью
-| Кто | Commit | Результат | Подтверждено / опровергнуто / спорно |
+## Review
+| Who | Commit | Result | Confirmed / disproved / disputed |
 |---|---|---|---|
 
-## Сверка с макетами
-{{экран | расхождение | исправлено или почему оставлено; или "экранов нет"}}
+## Comparison with the mockups
+{{screen | difference | fixed or why it stays; or "no screens"}}
 
-## Безопасность
-{{Critical: итог из security.md, открытые замечания; иначе "не требовалось"}}
+## Security
+{{Critical: outcome from security.md, open findings; otherwise "not required"}}
 
-## Проверка тестов поломками
+## Testing the tests
 <!-- aad:mutation -->
-{{Critical: чем ломали код, сколько поломок поймано, какие выжили и почему; иначе "не требовалось"}}
+{{Critical: how the code was broken, how many breaks were caught, which survived and why; otherwise "not required"}}
 
-## Уроки
+## Lessons
 <!-- aad:lessons -->
-| Что пропустили | Почему | Чем закрыть: тест, правило, /aad, ничего | Сделано или предложено |
+| What was missed | Why | How to close it: test, rule, /aad, nothing | Done or proposed |
 |---|---|---|---|
-| {{... или "ничего не пропустили"}} | {{...}} | {{...}} | {{...}} |
+| {{... or "nothing was missed"}} | {{...}} | {{...}} | {{...}} |
 
-## Новые знания
+## New knowledge
 <!-- aad:knowledge -->
-{{K-012, K-013 добавлены в KNOWLEDGE.md; или "ничего нового: причина"}}
+{{K-012, K-013 added to KNOWLEDGE.md; or "nothing new: reason"}}
 
-## Документация
+## Documentation
 <!-- aad:docs -->
-{{какие документы обновлены и чем проверено, что они верны; или "никакая: причина"}}
+{{which documents were updated and how they were checked; or "none: reason"}}
 
-## Если это ошибка
-Отменить: {{легко, достаточно отката | трудно: данные, внешние действия, опубликованный контракт}}. Что может сломаться: {{...}}
+## If this is a mistake
+Undo: {{easy, a rollback is enough | hard: data, external actions, a published contract}}. What may break: {{...}}
 
-## Не проверено и риски
+## Not checked, and risks
 {{...}}
 
-## Как принять
-{{3-5 шагов: запустить, посмотреть, где основная логика, как откатить}}
+## How to accept
+{{3-5 steps: run it, look at it, where the main logic is, how to roll back}}

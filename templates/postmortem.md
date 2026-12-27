@@ -1,29 +1,29 @@
-# Разбор сбоя: {{ID}}
+# Postmortem: {{ID}}
 
 cause: {{proven}}
-merged: {{commit -> основная ветка; или none: причина}}
-closed: {{слова пользователя, дата ГГГГ-ММ-ДД}}
+merged: {{commit -> main branch; or none: reason}}
+closed: {{the user's words, date YYYY-MM-DD}}
 
-## Хронология
+## Timeline
 <!-- aad:timeline -->
-{{началось, заметили, исправили, проверили; кого и сколько задело}}
+{{started, noticed, fixed, checked; who was affected and how many}}
 
-## Причина
+## Cause
 <!-- aad:cause -->
-{{доказанная причина с файлами и строками; если в diagnosis.md она была другой или неизвестной, что изменилось}}
+{{the proven cause with files and lines; if diagnosis.md had another one or none, what changed}}
 
-## Почему пропустили
+## Why it was missed
 <!-- aad:missed -->
-{{какая проверка должна была поймать; почему не поймала; почему заметили именно тогда}}
+{{which check should have caught it; why it did not; why it was noticed when it was}}
 
-## Регрессионный тест
+## Regression test
 <!-- aad:test -->
-{{файл теста; вывод: падает без исправления, проходит с ним}}
+{{test file; output: fails without the fix, passes with it}}
 
-## Постоянное исправление
+## Permanent fix
 <!-- aad:fix -->
-{{срочное исправление остаётся как есть: почему этого достаточно; или задача на полное исправление: ID}}
+{{the quick fix stays as it is: why that is enough; or the task for the full fix: ID}}
 
-## Проверка тестов поломками
+## Testing the tests
 <!-- aad:mutation -->
-{{Critical: чем ломали код и что поймали тесты, если отложили в report.md; иначе "не требовалось"}}
+{{Critical: how the code was broken and what the tests caught, if report.md put it off; otherwise "not required"}}

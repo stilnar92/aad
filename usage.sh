@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Tokens per launch, in <task-dir>/usage.tsv. review.sh and delegate.sh write it themselves.
 #   usage.sh note <task-dir> <step> <role> <agent> <model> <total-tokens|unknown> <result>   an agent started inside your own client
-#   usage.sh sum  <task-dir>                                              per role and model, for "Расход" in run.md
+#   usage.sh sum  <task-dir>                                              per role and model, for "Usage" in run.md
 #   usage.sh add  <task-dir|-> <step> <role> <cli> <model> <effort> <seconds> <result> <raw-output>   for the scripts
 # Columns: time, step, role, agent, model, effort, total, cached (part of total), output (part of total), seconds, result.
 # total counts input with cache and output. Cached tokens are much cheaper, so compare totals only within one agent.
@@ -32,7 +32,7 @@ case ${1:-} in
     [ -s "$2/usage.tsv" ] || { echo "no launches recorded"; exit 0; }
     awk -F'\t' '{ k = $3 "\t" $4 "\t" $5; n[k]++; if ($7 ~ /^[0-9]+$/) { t[k] += $7; c[k] += $8 } else u[k]++; if ($11 != "ok") f[k]++ }
       END { for (k in n) printf "%s\t%d\t%.0f\t%.0f\t%d\t%d\n", k, n[k], t[k], c[k], u[k], f[k] }' "$2/usage.tsv" | sort |
-    awk -F'\t' 'BEGIN { print "| Роль | Агент | Модель | Запусков | Токенов | из них кэш | без данных | неудачных |\n|---|---|---|---|---|---|---|---|" }
+    awk -F'\t' 'BEGIN { print "| Role | Agent | Model | Launches | Tokens | of them cached | no data | failed |\n|---|---|---|---|---|---|---|---|" }
       { printf "| %s | %s | %s | %s | %s | %s | %s | %s |\n", $1, $2, $3, $4, $5, $6, $7, $8 }' ;;
   *) sed -n '2,8p' "$0"; exit 2 ;;
 esac

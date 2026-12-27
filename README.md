@@ -120,11 +120,11 @@ Start a new session and run `/aad spec <your idea>`.
 - `bash`, `git`, `jq`, `perl`.
 - Optional: `pandoc` (documents open as pages in the browser), Node.js 18+ (security review of a diff), the ExcalidrawZ app (diagrams).
 - Optional: the `codex`, `opencode` and `agy` command-line tools, as advisers, reviewers or executors.
-- Optional skills it can call: [find-solution](https://github.com/stilnar92/find-solution) and Matt Pocock's `mattpocock-skills`. If one is missing, short rules in the stage files replace it.
+- Optional: the skills listed in [Skills and sources](#skills-and-sources). If one is missing, short rules in the stage files replace it.
 
 ## Make it yours
 
-- **Language.** Task documents are in Russian by default, and so are the templates. To change that, edit "Write documents in Russian" in `SKILL.md`. Keep the `<!-- aad:... -->` markers, field names and run states: the scripts read them.
+- **Language.** Task documents and templates are in English. For another language, tell the agent or write it in your `CLAUDE.md`: "aad documents in Spanish". The `<!-- aad:... -->` markers, field names, statuses and run states stay in English: the scripts read them. Documents with the earlier Russian states still work.
 - **Models.** Every launch has a role (`scout`, `clear`, `advice`, `hard`, `rescue`). `models.sh` is the only place with model names; change them to what your plans include.
 - **Profiles.** Rules shared by a group of repos (task source, branches, finish line) go into `profiles/<name>.md`, copied from `profiles/_template.md`. Git ignores them, so they stay on your computer.
 
@@ -141,10 +141,35 @@ Start a new session and run `/aad spec <your idea>`.
 for t in tests/*.sh; do bash "$t"; done
 ```
 
-## Credits
+## Skills and sources
 
-- `vendor/security-audit` is part of Cloudflare's [security-audit-skill](https://github.com/cloudflare/security-audit-skill), MIT, with its own license file.
-- Event Storming by Alberto Brandolini, Domain-Driven Design by Eric Evans, the Rule of Three by Gerald M. Weinberg.
+Skills it calls, if they are installed:
+
+| Skill | Where aad uses it |
+|---|---|
+| [find-solution](https://github.com/stilnar92/find-solution) | Expensive choices and disputes between advisers |
+| [grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) | The interview |
+| [domain-modeling](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling) | Event Storming and the domain |
+| [codebase-design](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design) | The design |
+| [diagnosing-bugs](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs) | The cause of a bug or an outage |
+| [research](https://github.com/mattpocock/skills/tree/main/skills/engineering/research), [prototype](https://github.com/mattpocock/skills/tree/main/skills/engineering/prototype) | Research and quick samples |
+| [tdd](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd) | Writing the code, tests first |
+| [code-review](https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review) | The final review |
+| [impeccable](https://github.com/pbakaus/impeccable) | Screens and mockups |
+
+All from `grilling` to `code-review` are in [mattpocock/skills](https://github.com/mattpocock/skills). `design-task`, which some files mention for Figma work, is a private skill of the author and is not needed.
+
+Included: `vendor/security-audit` is part of Cloudflare's [security-audit-skill](https://github.com/cloudflare/security-audit-skill), MIT, with its own license file.
+
+Ideas and tools:
+
+- [Event Storming](https://www.eventstorming.com/) by Alberto Brandolini and [Domain-Driven Design](https://www.domainlanguage.com/ddd/) by Eric Evans.
+- The Rule of Three from [The Secrets of Consulting](https://leanpub.com/thesecretsofconsulting) by Gerald M. Weinberg; the post that led to find-solution is in [emacsway-log](https://t.me/emacsway_log/1881) (in Russian).
+- [dev-quality-gates](https://github.com/mokevnin/dev-quality-gates): checks to set up for each stack.
+- [Excalidraw](https://excalidraw.com), [ExcalidrawZ](https://github.com/chocoford/ExcalidrawZ) and the [C4 model](https://c4model.com) for diagrams.
+- Other agents: [Codex](https://github.com/openai/codex), [OpenCode](https://opencode.ai), [Antigravity](https://antigravity.google) (`agy`).
+
+By the same author: [brief-skills](https://github.com/stilnar92/brief-skills), for agreeing on a task brief with product, design and QA before any code.
 
 ## License
 

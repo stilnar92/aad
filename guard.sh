@@ -27,8 +27,8 @@ if [ "${1:-}" != hook ]; then
         grep -qxF "$task" "$mark" 2>/dev/null || echo "$task" >> "$mark"
         approved "$task" | while IFS= read -r f; do chmod a-w "$task/$f"; done
         echo "guard on: $task (allow: $(sed -n 's/^allow:[[:space:]]*//p' "$task/spec.md" | head -1))" ;;
-    off) grep -qE '^- Состояние: *(пауза|завершено)' "$task/run.md" 2>/dev/null || [ -t 0 ] ||
-           { echo "run.md does not say 'пауза' or 'завершено'. Update it first."; exit 1; }
+    off) grep -qE '^- (State|Состояние): *(paused|finished|пауза|завершено)' "$task/run.md" 2>/dev/null || [ -t 0 ] ||
+           { echo "run.md does not say 'paused' or 'finished'. Update it first."; exit 1; }
          if [ -f "$mark" ]; then grep -vxF "$task" "$mark" > "$mark.new"; mv "$mark.new" "$mark"; [ -s "$mark" ] || rm -f "$mark"; fi
          approved "$task" | while IFS= read -r f; do [ ! -e "$task/$f" ] || chmod u+w "$task/$f"; done
          echo "guard off: $task" ;;

@@ -8,7 +8,7 @@
   - the user answered something that will matter again;
   - something took more than one attempt, or behaved differently from the docs or the obvious guess;
   - you found a needed command, flag, limit, order of steps or a missing dependency (setup facts go to `SETUP.md`).
-- **Friction** (a tool, command, access or document that slowed you down, even if you got through) goes to the table "Трение" at once: what happened, what would have prevented it, importance. Already there: raise the count. No such table: add it from the template.
+- **Friction** (a tool, command, access or document that slowed you down, even if you got through) goes to the table "Friction" at once: what happened, what would have prevented it, importance. Already there: raise the count. No such table: add it from the template.
 - **Do not write** what the code shows at a glance, progress of the current task, guesses, or secrets.
 - One row, one fact, with evidence and an id `K-001`. Only the user's real words go under their decisions.
 - Before relying on an old row, check it cheaply. Wrong: fix or delete it. About 100 rows is the limit; merge or remove before adding more.
@@ -25,6 +25,6 @@ When the same manual sequence is needed a second time, turn it into a script, a 
 2. For each lesson choose the strongest option that fits: a **test** (seen failing on the defect), a **lint rule, type, hook or CI check**, a **line in `AGENTS.md`** for what every agent must know, a **change to `/aad`**, or **nothing** for a one-off.
 3. Show the list and apply only what the user approves. Code goes on a branch. Record it under lessons.
 4. **Replay** a changed rule of `/aad`, `AGENTS.md` or a prompt: give a fresh agent in a scratch worktree the situation that went wrong, without mentioning the lesson. Same mistake: the rule does not work, rewrite or remove it. A full rerun only if the user wants to pay for it. A lesson closed by a test needs no replay.
-5. **Friction**: show rows by importance and count; propose a fix for `стоп`, `долго` and anything repeated.
+5. **Friction**: show rows by importance and count; propose a fix for `blocker`, `slow` and anything repeated.
 6. Clean `KNOWLEDGE.md`: remove stale rows, merge duplicates. More rules are not better.
 7. Write the date in `learned:` of `report.md`. If the result was accepted, offer `/aad archive`: it updates the project docs with the current behaviour and removes the task folder.

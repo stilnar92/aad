@@ -1,21 +1,21 @@
-# Знания проекта
+# Project knowledge
 
-Что узнали по ходу работы и что не нужно выяснять или спрашивать заново. Пишут агенты и человек. Без секретов.
-Перед использованием проверь: запись могла устареть. Неверное исправь или удали.
+What was learned along the way and should not be found out or asked again. Written by agents and people. No secrets.
+Check a row before using it: it may be out of date. Fix or delete what is wrong.
 
-## Решения и предпочтения человека
-| ID | Дата | Что решил (его слова или точная суть) | Где действует |
+## Decisions and preferences of the user
+| ID | Date | What they decided (their words or the exact meaning) | Where it applies |
 |---|---|---|---|
 
-## Факты и подводные камни
-| ID | Дата | Что узнали | Чем подтверждено | Где действует |
+## Facts and pitfalls
+| ID | Date | What was learned | Evidence | Where it applies |
 |---|---|---|---|---|
 
-## Уроки: что пропустили и чем закрыли
-| ID | Дата | Что пропустили | Защита (тест, правило, проверка) |
+## Lessons: what was missed and how it was closed
+| ID | Date | What was missed | Protection (test, rule, check) |
 |---|---|---|---|
 
-## Трение: что мешало работать
-Инструменты, команды, доступы, документация. Важность: `стоп`, `долго`, `мелочь`. Исправленное удаляется.
-| ID | Дата | Что мешало и чего не хватило | Важность | Сколько раз |
+## Friction: what got in the way
+Tools, commands, access, documentation. Importance: `blocker`, `slow`, `minor`. Delete what is fixed.
+| ID | Date | What got in the way and what was missing | Importance | Times |
 |---|---|---|---|---|

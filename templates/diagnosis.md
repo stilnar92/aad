@@ -1,30 +1,30 @@
-# Диагностика: {{ID}}
+# Diagnosis: {{ID}}
 
-reproduced: {{yes | no; no допустимо только в hotfix}}
-cause: {{proven | unknown; unknown допустимо только в hotfix}}
+reproduced: {{yes | no; no is allowed only in hotfix}}
+cause: {{proven | unknown; unknown is allowed only in hotfix}}
 
-## Симптом
+## Symptom
 <!-- aad:symptom -->
-{{что видит пользователь; что должно быть; с какого времени или версии; кого и сколько задевает; точный текст ошибки}}
+{{what the user sees; what should happen; since when or which version; who is affected and how many; the exact error text}}
 
-## Воспроизведение
+## Reproduction
 <!-- aad:reproduction -->
-{{команда или шаги, commit, данные, фактический вывод; для нестабильной ошибки частота: "7 из 100 запусков"; если не воспроизвели: что пробовали и какие есть доказательства из логов}}
+{{command or steps, commit, data, actual output; for an unstable error the rate: "7 of 100 runs"; if not reproduced: what was tried and what evidence the logs give}}
 
-## Гипотезы
+## Hypotheses
 <!-- aad:hypotheses -->
-| ID | Возможная причина | Что её опровергнет | Как проверили и что получили | Итог (доказана / опровергнута / открыта) |
+| ID | Possible cause | What would disprove it | How it was checked and what came out | Outcome (proven / disproved / open) |
 |---|---|---|---|---|
 | HY-01 | {{...}} | {{...}} | {{...}} | {{...}} |
 
-## Причина
+## Cause
 <!-- aad:cause -->
-{{цепочка от причины до симптома с файлами и строками; чем доказано: убрали причину, симптом исчез, вернули, появился; где ещё в коде то же самое}}
+{{the chain from cause to symptom with files and lines; the proof: cause removed, symptom gone, cause restored, symptom back; where else the code has the same mistake}}
 
-## Исправление
+## Fix
 <!-- aad:fix -->
-| Вариант | Что устраняет | Чем рискуем | Как отменить |
+| Option | What it removes | What we risk | How to undo |
 |---|---|---|---|
-| {{...}} | {{причину или только симптом}} | {{...}} | {{...}} |
+| {{...}} | {{the cause or only the symptom}} | {{...}} | {{...}} |
 
-Выбрали: {{вариант и почему; на каком уровне будет регрессионный тест}}
+Chosen: {{the option and why; at which level the regression test goes}}

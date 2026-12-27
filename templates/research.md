@@ -1,41 +1,41 @@
-# Разведка: {{ID}}
+# Research: {{ID}}
 
-Режим: {{project | task}}
+Mode: {{project | task}}
 
-outcome: {{spike: do | dont | change; иначе -}}
-confirmed: {{spike: слова пользователя о решении, дата ГГГГ-ММ-ДД; иначе -}}
-knowledge: {{spike: K-012 из KNOWLEDGE.md; иначе -}}
+outcome: {{spike: do | dont | change; otherwise -}}
+confirmed: {{spike: the user's words about the decision, date YYYY-MM-DD; otherwise -}}
+knowledge: {{spike: K-012 from KNOWLEDGE.md; otherwise -}}
 
-## Чего не знаем
+## What we do not know
 <!-- aad:questions -->
-| ID | Вопрос | Что сломается, если ошибёмся | Как узнать (документация, замер, прототип, спросить) | Ответ |
+| ID | Question | What breaks if we are wrong | How to find out (docs, measurement, prototype, ask) | Answer |
 |---|---|---|---|---|
-| Q-01 | {{...}} | {{...}} | {{...}} | {{ответ или U-01, если остаётся неизвестным}} |
+| Q-01 | {{...}} | {{...}} | {{...}} | {{the answer, or U-01 if it stays unknown}} |
 
-## Ограничения задачи и технологий
+## Limits of the task and the technologies
 <!-- aad:limits -->
-| Что | Предел | Источник | Проверка (run / docs) | Что это значит для нас |
+| What | Limit | Source | Check (run / docs) | What it means for us |
 |---|---|---|---|---|
 | {{...}} | {{...}} | {{...}} | {{run}} | {{...}} |
 
-## Варианты
+## Options
 <!-- aad:options -->
-| Вариант | Сильное | Слабое | Остаётся или отпал, почему |
+| Option | Strong | Weak | Stays or ruled out, why |
 |---|---|---|---|
 | {{...}} | {{...}} | {{...}} | {{...}} |
 
-## Опыты
+## Experiments
 <!-- aad:experiments -->
-{{таблица ниже или "не нужны: причина"}}
+{{the table below or "not needed: reason"}}
 
-| ID | Вопрос | Вариант | Когда отпадает (решено до опыта) | Лимит времени | Результат с числами | Где посмотреть |
+| ID | Question | Option | When it is ruled out (decided before the experiment) | Time limit | Result with numbers | Where to look |
 |---|---|---|---|---|---|---|
 | X-01 | {{...}} | {{...}} | {{...}} | {{...}} | {{...}} | {{...}} |
 
-## Выбор
+## Choice
 <!-- aad:choice -->
-- Выбрали: {{...}}
-- Отвергли и при каких числах: {{...}}
-- Чем жертвуем: {{...}}
-- Когда пересмотреть: {{...}}
-- Слова пользователя, дата: {{...}}
+- Chosen: {{...}}
+- Rejected, and on which numbers: {{...}}
+- What we give up: {{...}}
+- When to reconsider: {{...}}
+- The user's words, date: {{...}}

@@ -1,6 +1,6 @@
-# Советы других агентов: {{ID}}
+# Advice from other agents: {{ID}}
 
-Полные ответы лежат в `advice/`. Совет не голосование: каждый пункт проверен по источнику. Правила: `references/advisers.md` скилла aad.
+The full answers are in `advice/`. Advice is not a vote: every point is checked against the source. Rules: `references/advisers.md` of the aad skill.
 
-| Этап | Кто | Результат (или "not performed: причина") | Взяли | Отвергли и почему |
+| Stage | Who | Result (or "not performed: reason") | Taken | Rejected and why |
 |---|---|---|---|---|
