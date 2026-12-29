@@ -262,6 +262,8 @@ check_advice() {
   got=$(grep -E "^\| *$n *\|" "$dir/advice.md" 2>/dev/null)
   [ -n "$got" ] || { fail "advice.md: no adviser for stage $n (references/advisers.md; \"not performed: why\" counts)"; return; }
   awk -F"|" "{ bad = (NF - 2 != 5); for (i = 2; i < NF; i++) if (\$i ~ /^[ \`-]*\$/) bad = 1; if (bad) exit 1 }" <<< "$got" || fail "advice.md: stage $n: a column is empty or missing (write \"none\")"
+  # Nobody answered: then everybody allowed must have been tried.
+  [ -n "$(grep -vi "not performed" <<< "$got")" ] || every=1
   [ $every = 1 ] || return 0
   for s in $who; do grep -qE "^\| *$n *\| *$s *\|" <<< "$got" || fail "advice.md: stage $n needs every adviser, $s is missing (\"not performed: why\" counts)"; done
 }

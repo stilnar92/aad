@@ -5,13 +5,14 @@ The leader is the client that runs this skill. The others (`claude`, `codex`, `a
 ## Who may be asked
 1. **Permission.** `advisers:` in `stages.md` names those the user allowed to receive this project's code, without the leader. Ask once per project, in stage 01, and save the answer in `KNOWLEDGE.md`; an older ban stays in force until the user lifts it. Say what they get: `flows.md`, "External reviewers". No permission: `none: <reason>`, or only `claude` when another client leads.
 2. **Limits.** `bash $AAD/limits.sh --leader <you>` before the work starts and before each group of launches; it is free. `ok` and `unknown`: may be asked. `low`: expensive stages only. `out`, `missing`: do not start; write "not performed: limit, resets <date>". Do not replace DeepSeek with a free or paid model. `review.sh` and `delegate.sh` refuse an agent that is out by themselves.
+   **Switch, do not wait.** One is out of limit or fails: the next one is asked at once. "Not performed" for a whole stage is allowed only when everybody in `advisers:` was tried; `check.sh` refuses it otherwise. Never move a check to a later stage while another adviser is free.
 3. **DeepSeek.** OpenCode's zero-retention agreement for it is renewed monthly (seen: valid to 2026-12-31, https://opencode.ai/docs/go/). If the date you know has passed, look again before sending code, and tell the user if it is gone.
 
 ## Who is asked when
 | Stage | Who | When |
 |---|---|---|
 | 01 | nobody, only the limits table | |
-| 02, 03 Event Storming or invariants, 04, 05, 06, 07 | one: the first suitable row of the limits table; agy only if nobody else can | on your draft, before the user sees it; 05: before the first question |
+| 02, 03 Event Storming or invariants, 04, 05, 06, 07 | one, through `advise.sh`: it goes down the list in `advisers:` until somebody answers, last the leader's own CLI with a clean context | on your draft, before the user sees it; 05: before the first question |
 | R, 03 diagnosis, 08 | all | first **before** you write the choice or the cause, so that they think for themselves |
 | 09, 10 | all, one round in stage 10 | the document prompt from `readiness.md`; put them in `reviewers:` of `spec.md` |
 | Run: a task failed twice | one that did not write it | before the third attempt |
@@ -28,7 +29,7 @@ Write the prompt to a file outside the repo, then start each adviser in the back
 
 - Role: `advice` for 02, 03 Event Storming or invariants, 04-07; `hard` for R, 03 diagnosis, 08, 10, a task that failed twice and the final review. Tokens go to `<task-dir>/usage.tsv`.
 - They see the last commit and the task files as they are now, not uncommitted code. `advice/` and `advice.md` are not shown to them.
-- One adviser: `AAD_REVIEW_TIMEOUT=600`, not longer. All: the usual limit of the script (agy up to 30 minutes). Go on with your own work meanwhile. Late, failed or out of limit: write "not performed: <reason>" and go on; an adviser never blocks a stage.
+- One adviser: `AAD_ROLE=advice bash $AAD/advise.sh --leader <you> <repo> <task-dir> <NN> <prompt-file>`, in the background. It prints a line for each attempt: copy all of them to `advice.md`. All: `review.sh` for each, and if none answered, `advise.sh`; the usual limit of the script (agy up to 30 minutes). Go on with your own work meanwhile. Late, failed or out of limit: write "not performed: <reason>" and go on; an adviser never blocks a stage.
 - R: add `AAD_WEB=1`; it gives Codex a web search. Facts from the web need a source that you open yourself.
 - agy runs no commands. Codex as leader: its sandbox needs network access to start the others and to ask for limits; ask the user for it.
 

@@ -63,8 +63,8 @@ read_one() { # prints: status, highest percent, windows, reset or reason
   line=$(awk -F"$tab" '
     $2 !~ /^[0-9]+(\.[0-9]+)?$/ { next }
     { n++; w = w (w ? ", " : "") $1 " " $2 "%"; if ($2 + 0 >= max) { max = $2 + 0; top = $4 }
-      if ($2 + 0 >= 95 || $3 == "true") { out = 1; last = $4 } }   # the longest exhausted window decides the date
-    END { if (n) printf "%s\t%s\t%s\tresets %s\n", (out ? "out" : max >= 80 ? "low" : "ok"), max, w, (out ? last : top) }' "$tmp/$who")
+      if ($2 + 0 >= 95) { out = 1; last = $4 } else if ($3 == "true") { out = 1; other = $4 } }   # the longest exhausted window decides the date; Codex refuses for all windows at once
+    END { if (n) printf "%s\t%s\t%s\tresets %s\n", (out ? "out" : max >= 80 ? "low" : "ok"), max, w, (!out ? top : last ? last : other) }' "$tmp/$who")
   if [ -n "$line" ]; then printf '%s\n' "$line" > "$f.$$" && mv "$f.$$" "$f"; printf '%s\n' "$line"
   else printf 'unknown\t79\t-\tthe provider did not tell; a failed call will be remembered\n'; fi
 }
