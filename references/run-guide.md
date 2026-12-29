@@ -47,6 +47,7 @@ The user is away. The approved document speaks for them.
 | Missing access, paid service, forbidden action | Park; do not work around it |
 
 ## Verify, review, finish
+Before step 1: `bash $AAD/time.sh event <task-dir> review`; it separates development from reviews in the time table.
 1. Merge parallel work in the feature branch. Run every criterion and every quality gate from `SETUP.md` on the final commit. UI: a real browser at the widths in `ui.md`; put each built screen beside its mockup, list the differences, fix them or explain them in the report.
    **Critical: test the tests** on the changed code: the mutation tool agreed in `spec.md`, or by hand in a scratch worktree: for every rule about money, rights and limits break the code once (flip the condition, drop the check, change the boundary) and see a test fail. A surviving break is a missing test: add it. Result in `aad:mutation` of `report.md`.
    Check the documents in `aad:docs` against the final code: run their commands and examples. Result in `aad:docs` of `report.md`.

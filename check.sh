@@ -198,7 +198,7 @@ check_ui() {
 # A profile that fits this repo must be named, otherwise its rules were probably not read.
 check_profile() {
   local want have
-  want=$("$here/profile.sh" "$dir" 2>&1) || { fail "profile: $want"; return; }
+  want=$(AAD_NO_BEGIN=1 "$here/profile.sh" "$dir" 2>&1) || { fail "profile: $want"; return; }
   want=${want##*/}; want=${want%.md}
   have=$(field stages.md profile)
   if [ -n "$want" ] && [ "$have" != "$want" ]; then fail "stages.md: this repo has the profile '$want' ($here/profiles/$want.md): read it and set 'profile: $want'"
@@ -599,3 +599,8 @@ case $cmd in
 esac
 if [ $errors -gt 0 ]; then echo "$errors problem(s)"; exit 1; fi
 echo "OK ($mode)"
+# Time per stage (time.sh). It never changes the result of the check
+case $cmd in stage) e=$3 ;; run) exit 0 ;; *) e=$cmd ;; esac
+"$here/time.sh" event "$dir" "$e" >/dev/null 2>&1 || echo "WARN  time not recorded (time.sh event)"
+case $cmd in approve|finish|archive) "$here/time.sh" total "$dir" 2>/dev/null ;; esac
+exit 0

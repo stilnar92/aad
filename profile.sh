@@ -22,5 +22,6 @@ for p in "$here"/profiles/*.md; do
   fi
   found=$found$p$'\n'; n=$((n + 1))
 done
+[ -n "${AAD_NO_BEGIN:-}" ] || "$here/time.sh" begin "$dir" >/dev/null 2>&1   # work on a task starts here
 [ $n -le 1 ] || { printf 'several profiles match %s:\n%s' "$dir" "$found" >&2; exit 1; }
 printf '%s' "$found"

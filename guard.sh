@@ -35,6 +35,7 @@ if [ "${1:-}" != hook ]; then
     status) grep -qxF "$task" "$mark" 2>/dev/null && echo on || echo off ;;
     *) sed -n '2,9p' "$0"; exit 2 ;;
   esac
+  case $1 in on|off) "$(dirname "$0")/time.sh" event "$task" "run-$1" >/dev/null 2>&1 || echo "WARN  time not recorded (time.sh event)" ;; esac
   exit 0
 fi
 

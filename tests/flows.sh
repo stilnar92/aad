@@ -3,7 +3,8 @@
 # Each group works in its own temporary git repo, so they run in parallel.
 set -u
 check=$(cd "$(dirname "$0")/.." && pwd)/check.sh
-root=$(mktemp -d); trap 'rm -rf "$root"' EXIT
+export AAD_TIME_DIR=$(mktemp -d)
+root=$(mktemp -d); trap 'rm -rf "$root" "$AAD_TIME_DIR"' EXIT
 today=$(date +%Y-%m-%d)
 day() { date -j -v"$1"d +%Y-%m-%d 2>/dev/null || date -d "$1 day" +%Y-%m-%d; }
 

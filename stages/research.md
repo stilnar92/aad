@@ -1,6 +1,6 @@
 # R Research -> research.md, prototypes/
 
-Find out what is possible before deciding how. Not a numbered stage: `project` runs once, after 02; `task` can start at any point before approval, as soon as a choice or an unknown appears. Set `research:` in `stages.md`. Copy `templates/research.md`. Show the result and wait for the user's OK like any other stage.
+Find out what is possible before deciding how. Not a numbered stage: `project` runs once, after 02; `task` can start at any point before approval, as soon as a choice or an unknown appears. Set `research:` in `stages.md`. Copy `templates/research.md`. Show the result and wait for the user's OK like any other stage. After the OK: `bash $AAD/time.sh event <task-dir> research`.
 
 | | `project` | `task` |
 |---|---|---|

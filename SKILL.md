@@ -1,6 +1,6 @@
 ---
 name: aad
-description: Two-stage agentic development. Stage 1 (spec) - prepare the task document together with the user through mandatory stages (explore, research with prototypes when needed, Event Storming, domain, grilling, behaviour, UI/UX mockups, design, spec, readiness gate). Stage 2 (run) - agents implement the approved document without the user. Then release and learn with the user. Separate flows for a bug, a refactoring, an outage (hotfix) and an investigation (spike). Use when the user runs /aad (alone or with spec|run|release|close|learn|archive|status), says "continue" or "дальше" about an aad task, or asks to "prepare the documentation so agents can do the rest", "сделать по методологии", "подготовить документ для агентов".
+description: Two-stage agentic development. Stage 1 (spec) - prepare the task document together with the user through mandatory stages (explore, research with prototypes when needed, Event Storming, domain, grilling, behaviour, UI/UX mockups, design, spec, readiness gate). Stage 2 (run) - agents implement the approved document without the user. Then release and learn with the user. Separate flows for a bug, a refactoring, an outage (hotfix) and an investigation (spike). Use when the user runs /aad (alone or with spec|run|release|close|learn|archive|status|time), says "continue" or "дальше" about an aad task, or asks to "prepare the documentation so agents can do the rest", "сделать по методологии", "подготовить документ для агентов".
 hooks:
   SessionStart:
     - matcher: "compact|resume"
@@ -19,6 +19,7 @@ hooks:
 - `/aad learn <task-dir>`: with the user, turn what was missed into tests and rules, clean up the knowledge; read `references/learn-guide.md`
 - `/aad archive <task-dir>`: with the user, move what lasts into the project docs, remove the task folder, keep a summary in `tasks/done/`; read `references/archive-guide.md`
 - `/aad status <task-dir>`: goal, current stage, what changed, one question if there is one
+- `/aad time [task-dir]`: how long tasks and stages took. Without an argument `bash $AAD/time.sh table`, then open the page it names with `show.sh`; with one, `time.sh show <task-dir>`
 - `/aad` without an argument, or "continue", "дальше" about a task: do what comes next (below)
 
 `$AAD` below is this skill's directory.
@@ -89,7 +90,7 @@ Going back is normal: when a later stage disproves an earlier one, fix the earli
 No production code in stage 1. Prototypes are throwaway.
 
 ## Stage 2: run
-Read `references/run-guide.md`. It starts only if `bash $AAD/check.sh run <task-dir>` passes. When the user accepts the result, put the commit, their words and the date in `accepted:` of `report.md`; never fill it for them.
+Read `references/run-guide.md`. It starts only if `bash $AAD/check.sh run <task-dir>` passes. When the user accepts the result, put the commit, their words and the date in `accepted:` of `report.md`; never fill it for them. Then `bash $AAD/time.sh event <task-dir> accepted`.
 
 ## Shared files of the project
 - `$AAD/profiles/<name>.md`: rules shared by several repos. New group of projects: copy `profiles/_template.md`; ask the user for what you cannot find.
@@ -98,6 +99,7 @@ Read `references/run-guide.md`. It starts only if `bash $AAD/check.sh run <task-
 - The document on current behaviour, updated in `/aad archive` after acceptance: its place is in `aad:docs-map` of `SETUP.md`, by default `tasks/SYSTEM.md`.
 - `tasks/done/<ID>.md`: short summary of a finished task; its folder is gone.
 - `next.sh`: what comes next for a task. A hook in `~/.claude/settings.json` runs `next.sh session` when a session starts and reminds about unfinished tasks. Other clients have no hook: run `next.sh list` yourself.
+- `time.sh`: agent, owner and calendar time per stage for all projects, in `~/.claude/aad-time/TIME.md`. The scripts record the stages themselves; by hand only `time.sh event <task-dir> research|review|accepted`, where the text says so. A `WARN  time not recorded` does not stop the work.
 - `guard.sh`: during a run refuses external actions that `allow:` in `spec.md` does not list, and edits of approved files. `references/agents.md`
 - Any agent of any provider can work with this skill; what differs is in `references/agents.md`. Read it if you are not Claude Code.
 
