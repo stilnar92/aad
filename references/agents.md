@@ -36,6 +36,18 @@ Every launch has a role. `bash $AAD/models.sh` shows the model and effort of eac
 - **The leader of a run is Opus** when Claude leads.
 - A project that forbids subagents or other providers keeps that rule: the roles then change nothing.
 
+## Herdr: agents the user can see
+In a session inside Herdr (`HC_TERMINAL_ID` is set) `delegate.sh` starts `claude` and `codex` in a terminal of their own. The user sees it under the coordinator with its state (working, blocked, done), can open it, answer and correct. `herdr.sh` does it; arguments, result and exit codes of `delegate.sh` stay the same.
+
+- **Code goes through `delegate.sh`**, not through subagents of your client: Herdr does not show those. Name the output file after the task (`T-01.md`): the terminal gets the name `<id>-t-01`. Start `delegate.sh` in the background.
+- **The terminal stays open** after the report. A correction with `AAD_CONTINUE=1` goes into the same conversation. After you accepted and committed the task: `bash $AAD/herdr.sh close <worktree>`. Never close other terminals. Another model or provider for the task: close first.
+- **The agent asks a person.** The user gets a notification; after 30 minutes without an answer `delegate.sh` returns "waits for the user". Park the task, go on with independent ones. When `hc get <terminal>` no longer says `blocked`, collect the result: same command with `AAD_ATTACH=1`.
+- **"Shows nothing new"** (10 minutes without new text or a changed file): read the screen with `hc read <terminal>`. A long build is normal; a loop or a dead call is not: `hc interrupt`, then a correction. The watchdog says it once and stops nothing.
+- **First start in a repository** may ask whether to trust the folder. Only the user answers that; ask for it in preflight.
+- **agy** is only shown: nobody can answer it, and its terminal disappears when it is done. Its interactive mode stops on the location check (2026-12-30). Reviewers `claude`, `codex` and `opencode` run hidden, as before.
+- The terminals end together with the terminal of the coordinator. After a resume look at the worktree and go on with `AAD_CONTINUE=1`.
+- `AAD_HERDR=0`: hidden, as outside Herdr. If `hc` cannot start the agent, that happens by itself and the output says so.
+
 ## Guard
 `guard.sh` has three layers. Read-only approved files work for everyone. `delegate.sh` blocks `git push` for everyone it starts. The hook in `~/.claude/settings.json` refuses push, PR, merge and deploy commands, reading `.env`, and, for subagents, every external action and edits of `shared:` files. It works only in Claude Code and does nothing in repositories without an active run. It recognises commands by their text, so a script that deploys inside is not seen.
 

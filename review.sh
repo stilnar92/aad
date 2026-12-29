@@ -77,7 +77,7 @@ limited() { perl -e '
 unset ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN OPENAI_API_KEY CODEX_API_KEY GEMINI_API_KEY GOOGLE_API_KEY
 export AAD_REVIEW=1   # no reminders about unfinished tasks for a reviewer (next.sh)
 cd "$wt" || exit 2
-: > "$box/start"; t0=$(date +%s)
+: > "$box/start"; t0=$(date +%s); shown=7   # 7: not in Herdr
 case $who in
   claude) limited claude -p "$text" --model "$model" --effort "$effort" --output-format json --permission-mode dontAsk --permission-prompts none --no-session-persistence \
             --strict-mcp-config --tools "Read,Grep,Glob,Bash" \
@@ -85,9 +85,14 @@ case $who in
             </dev/null >"$box/log" 2>"$box/err" ;;
   codex) limited codex exec --json -m "$model" --effort "$effort" ${AAD_WEB:+--web-search live} -s read-only --ephemeral -C "$wt" -o "$box/out" "$text" </dev/null >"$box/log" 2>"$box/err" ;;
   opencode) limited opencode run --agent plan --archived -m "$model" "$text" </dev/null >"$box/out" 2>"$box/err" ;;
-  agy) limited "$here/agy-acp.sh" "$wt" "$text" plan "$limit" </dev/null >"$box/out" 2>"$box/err" ;;
+  agy) # in Herdr the user can see it work (herdr.sh); it answers nobody
+    if "$here/herdr.sh" on; then
+      "$here/herdr.sh" show "$(basename "${task:-review}")-$(basename "${out%.*}")" "$box/out" "$box/err" "$here/agy-acp.sh" "$wt" "$text" plan "$limit" & p=$!
+      trap "kill $p 2>/dev/null; wait $p; exit 130" INT TERM; wait $p; shown=$?; trap "exit 130" INT TERM
+    fi
+    [ $shown -ne 7 ] || limited "$here/agy-acp.sh" "$wt" "$text" plan "$limit" </dev/null >"$box/out" 2>"$box/err" ;;
 esac
-code=$?
+code=$?; [ $shown -eq 7 ] || code=$shown
 cd / || exit 2
 "$here/answer.sh" "$who" "$box/log" "$box/out" "$box/err"
 case $code in 0) grep -q "END OF REVIEW" "$box/out" 2>/dev/null && res=ok || res=incomplete ;; 124) res=timeout ;; *) res="exit $code" ;; esac

@@ -100,6 +100,7 @@ Read `references/run-guide.md`. It starts only if `bash $AAD/check.sh run <task-
 - `tasks/done/<ID>.md`: short summary of a finished task; its folder is gone.
 - `next.sh`: what comes next for a task. A hook in `~/.claude/settings.json` runs `next.sh session` when a session starts and reminds about unfinished tasks. Other clients have no hook: run `next.sh list` yourself.
 - `time.sh`: agent, owner and calendar time per stage for all projects, in `~/.claude/aad-time/TIME.md`. The scripts record the stages themselves; by hand only `time.sh event <task-dir> research|review|accepted`, where the text says so. A `WARN  time not recorded` does not stop the work.
+- `herdr.sh`: in Herdr shows each executor in its own terminal, where the user can watch, answer and correct it. `references/agents.md`, "Herdr"
 - `guard.sh`: during a run refuses external actions that `allow:` in `spec.md` does not list, and edits of approved files. `references/agents.md`
 - Any agent of any provider can work with this skill; what differs is in `references/agents.md`. Read it if you are not Claude Code.
 

@@ -74,7 +74,7 @@ if [ -n "$cmd" ]; then
   # One command per line, without heredoc bodies and quoted text, unless a shell will run that text.
   plain=$(printf '%s' "$cmd" | perl -0777 -pe '
     s/\\\n/ /g;
-    unless (/\b(?:ba|z|da)?sh\b[^\n;|&]*(?:\s-\w*c\b|<<)|\beval\b|\|\s*(?:ba|z)?sh\b/) {
+    unless (/\b(?:ba|z|da)?sh\b[^\n;|&]*(?:\s-\w*c\b|<<)|\beval\b|\bhc\s+(?:run|exec|send)\b|\|\s*(?:ba|z)?sh\b/) {
       s/<<-?\s*(["\x27]?)(\w+)\1([^\n]*)\n.*?^\s*\2\s*$/$3/gms;
       s/"(?:\\.|[^"\\])*"/Q/gs; s/\x27[^\x27]*\x27/Q/gs }
     s/&&|\|\||[;|&()\x27"`]/\n/g')
@@ -98,6 +98,7 @@ while IFS= read -r task; do
     continue
   fi
   ! has 'aad-guard-probe' || deny "Probe: the guard works."
+  [ -z "$agent" ] || ! has "(^|[[:space:]])hc[[:space:]]+(run|exec|send|keys|machine|server)([[:space:]]|\$)" || deny "Starting or driving other terminals."
   if has "${G}push"; then
     can push || can merge || deny "git push."
     ! has "${G}push.*[[:space:]](-f|--force[^[:space:]]*|--mirror|--delete|-d|[+:][^[:space:]]+)([[:space:]]|\$)" || can force-push || deny "Force push or remote deletion."

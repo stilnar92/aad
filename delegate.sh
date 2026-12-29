@@ -5,11 +5,13 @@
 # Must be a linked worktree on a branch, clean at the start. The delegate edits; the coordinator checks and commits.
 # Limits: AAD_TASK_TIMEOUT seconds (default 3600). AAD_ROLE: clear, hard (default), rescue ...: model and effort, models.sh.
 # AAD_CONTINUE=1: a correction of unfinished work, uncommitted changes in the worktree are allowed.
+# In Herdr, claude and codex work in a terminal that the user can watch and answer (herdr.sh; AAD_HERDR=0: hidden as before). It stays open
+# for corrections until "herdr.sh close <worktree>". AAD_ATTACH=1: sends nothing, waits again for the report of an open terminal.
 # The delegate cannot git push (githooks/pre-push). A delegate that is out of limit is not started (limits.sh).
 # Exit: 0 finished, 3 not performed, 2 usage.
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
-[ $# -eq 5 ] || [ $# -eq 6 ] || { sed -n '2,10p' "$0"; exit 2; }
+[ $# -eq 5 ] || [ $# -eq 6 ] || { sed -n '2,12p' "$0"; exit 2; }
 who=$1; prompt=$3; limit=${AAD_TASK_TIMEOUT:-3600}
 case $who in claude|codex|opencode|agy) ;; *) echo "unknown agent: $who"; exit 2 ;; esac
 wt=$(cd "$2" 2>/dev/null && pwd -P) || { echo "no such directory: $2"; exit 2; }
@@ -24,8 +26,8 @@ read -r model effort <<< "$pick"
 quota=$("$here/limits.sh" "$who") || none "$quota"
 [ "$(git -C "$wt" rev-parse --absolute-git-dir 2>/dev/null)" != "$(cd "$wt" && cd "$(git rev-parse --git-common-dir 2>/dev/null)" 2>/dev/null && pwd -P)" ] || none "$wt is a main working copy, not a linked worktree"
 git -C "$wt" symbolic-ref -q HEAD >/dev/null || none "the worktree is not on a branch"
-[ -n "${AAD_CONTINUE:-}" ] || [ -z "$(git -C "$wt" status --porcelain)" ] || none "the worktree has uncommitted changes"
-head=$(git -C "$wt" rev-parse HEAD); log=$(mktemp); trap 'rm -f "$log" "$log.out" "$log.raw" "$log.start"' EXIT
+[ -n "${AAD_CONTINUE:-}${AAD_ATTACH:-}" ] || [ -z "$(git -C "$wt" status --porcelain)" ] || none "the worktree has uncommitted changes"
+head=$(git -C "$wt" rev-parse HEAD); log=$(mktemp); trap 'rm -f "$log" "$log.out" "$log.raw" "$log.start" "$log.text"' EXIT
 text="You are an executor with a brief from another agent; the task is already approved. Do only what the brief says, now: do not start /aad or another process, do not ask for approval; if you cannot finish, report the obstacle. Leave out correction blocks and other additions meant for a conversation with the user.
 
 $(cat "$prompt")
@@ -48,6 +50,19 @@ work() { git -C "$wt" rev-parse HEAD; git -C "$wt" status --porcelain --untracke
 before=$(work | shasum)
 cd "$wt" || exit 2
 : > "$log.start"; : > "$log.raw"; t0=$(date +%s)
+# Runs in the background and is waited for, so that stopping this script reaches it
+herdr() { "$here/herdr.sh" "$@" & local p=$!; trap 'kill $p 2>/dev/null; wait $p; exit 130' TERM INT; wait $p; local c=$?; trap - TERM INT; return $c; }
+seen=7
+if "$here/herdr.sh" on; then
+  step=$(basename "$out"); step=${step%.*}; name=$([ "$task" = - ] && basename "$wt" || basename "$task")
+  case $who in
+    claude|codex) printf '%s\n' "$text" > "$log.text"; herdr agent "$who" "$wt" "$name" "$step" "$model" "$effort" "$log.text" "$log.out" "$log.raw" "$log"; seen=$? ;;
+    agy) herdr show "$name-$step-agy" "$log.out" "$log" "$here/agy-acp.sh" "$wt" "$text" accept-edits "$limit"; seen=$? ;;
+  esac
+  [ $seen -ne 7 ] || echo "Herdr did not start $who, it runs hidden: $(tail -c 300 "$log" 2>/dev/null)"
+fi
+if [ $seen -ne 7 ]; then code=$seen; else
+[ -z "${AAD_ATTACH:-}" ] || none "AAD_ATTACH works only in Herdr"
 case $who in
   claude) limited claude -p "$text" --model "$model" --effort "$effort" --output-format json --permission-mode auto --permission-prompts none </dev/null >"$log.raw" 2>"$log" ;;
   codex) limited codex exec --json -m "$model" --effort "$effort" -s workspace-write -C "$wt" -o "$log.out" "$text" </dev/null >"$log.raw" 2>"$log" ;;
@@ -56,10 +71,12 @@ case $who in
 esac
 code=$?
 "$here/answer.sh" "$who" "$log.raw" "$log.out" "$log"
-case $code in 0) res=ok; [ "$(work | shasum)" != "$before" ] || res="ok, no changes" ;; 124) res=timeout ;; *) res="exit $code" ;; esac
+fi
+case $code in 0) res=ok; [ "$(work | shasum)" != "$before" ] || res="ok, no changes" ;; 124) res=timeout ;; 5) res="waits for the user" ;; *) res="exit $code" ;; esac
 used=$("$here/usage.sh" add "$task" "$(basename "$out")" "$role" "$who" "$model" "$effort" $(($(date +%s) - t0)) "$res" "$([ "$who" = agy ] && echo "$log" || echo "$log.raw")")
 [ $code -eq 0 ] || "$here/limits.sh" note "$who" "$log.start" "$log"
 [ $code -ne 124 ] || none "timeout after ${limit}s; partial changes are left in $wt"
+[ $code -ne 5 ] || none "$(tail -1 "$log"); partial changes are left in $wt"
 [ $code -eq 0 ] || none "exit $code: $(tail -c 600 "$log")"
 { echo "<!-- agent: $who; $used; base: $head; $(date '+%Y-%m-%d %H:%M') -->"; cat "$log.out"; } >"$out" || { echo "cannot write $out"; exit 1; }
 [ "$(git -C "$wt" rev-parse HEAD)" = "$head" ] || echo "WARNING: $who created commits, review them"

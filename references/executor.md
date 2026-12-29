@@ -34,6 +34,7 @@ Deviation journal: <path; only for role `clear`>
 - Look at the first actions within the first minutes and correct a wrong reading at once, if your client shows them. Otherwise keep assignments small.
 - One complete correction (evidence, needed change, what stays, what remains) is better than several hints.
 - Through `delegate.sh` a correction is a new launch with `AAD_CONTINUE=1` in the same worktree; the brief says what is already there and stays.
+- In Herdr the user can write to the executor directly. Its report then has their words. Copy them to "User answers" in `run.md`. Within the document: accept the work as usual. They change the approved document: do not accept that part, park the task until `/aad spec`.
 - Before restarting, read the partial work and make sure the first agent has stopped. Two writers in one folder destroy each other's work.
 - Heavy stacks (containers, browsers, full builds) run one at a time unless the machine clearly has room. A check that failed because of load is "not verified", not "failed" and not "passed".
 
