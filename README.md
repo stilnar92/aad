@@ -64,6 +64,7 @@ What was missed becomes a test, a linter rule or, as a last resort, a line in th
 | `/aad learn <task-dir>` | Turns what was missed into tests and rules |
 | `/aad archive <task-dir>` | Moves lasting knowledge to the project docs and removes the task folder |
 | `/aad status <task-dir>` | Goal, stage, what changed |
+| `/aad time [task-dir]` | Shows how long tasks and stages took: the agent, you and the calendar |
 
 You don't have to remember the order: every step ends by naming the next one.
 
@@ -120,6 +121,7 @@ Start a new session and run `/aad spec <your idea>`.
 - `bash`, `git`, `jq`, `perl`.
 - Optional: `pandoc` (documents open as pages in the browser), Node.js 18+ (security review of a diff), the ExcalidrawZ app (diagrams).
 - Optional: the `codex`, `opencode` and `agy` command-line tools, as advisers, reviewers or executors.
+- Optional: Herdr with its `hc` command. In a Herdr session executors work in terminals of their own, where you can watch, answer and correct them. Without it they run hidden.
 - Optional: the skills listed in [Skills and sources](#skills-and-sources). If one is missing, short rules in the stage files replace it.
 
 ## Make it yours
@@ -133,6 +135,7 @@ Start a new session and run `/aad spec <your idea>`.
 - **The guard is not a sandbox.** It recognises commands by their text and works in full only in Claude Code.
 - **Your code may go to other companies.** Codex, OpenCode and agy send it to their providers. The skill asks once per project and uses only those you allowed.
 - **The script checks form, not quality.** A section can be filled in and still be bad.
+- **It keeps a time log.** `time.sh` reads the Claude Code transcripts on your computer to calculate the time, and writes only to `~/.claude/aad-time`. Nothing is sent anywhere. With other clients only calendar time is known.
 - **It uses a lot of tokens.** Ask for small, safe changes in one sentence instead.
 
 ## Tests
