@@ -80,6 +80,37 @@ The **mode** is the risk: `Fast`, `Standard` or `Critical` (money, sign-in, secu
 | `hotfix` | Users are hurt right now | Two approvals; the postmortem is owed by the next day |
 | `spike` | A question, not a change | Ends with a decision, no code |
 
+## Set it up with a prompt
+
+Paste this into Claude Code, and it will install the skill and adapt it to your computer. To do it by hand, see [Install](#install).
+
+```text
+Set up the aad skill from https://github.com/stilnar92/aad on this computer.
+
+1. Read its README first. Check the requirements and tell me what is missing.
+   Ask before you install anything.
+2. Clone the repo into ~/.claude/skills/aad, exactly this folder. If the folder
+   already exists, do not overwrite it: show me what is there and ask.
+3. Read guard.sh and next.sh and tell me in a few sentences what they do,
+   because they will run as hooks.
+4. Show me the change to ~/.claude/settings.json: the two hooks from "Install",
+   added next to the hooks I already have. After my OK, back the file up,
+   make the change and check that it is still valid JSON.
+5. Ask me, one question at a time:
+   - In which language should task documents be? If not English, add a line
+     about it to ~/.claude/CLAUDE.md.
+   - Which models does my plan include? Show me models.sh and change it only
+     if something does not fit.
+   - Do several of my repos share rules (task source, branches, finish line)?
+     If so, make a profile from profiles/_template.md with me.
+   Remind me that codex, opencode and agy send code to their providers.
+   Do not turn any of them on for me.
+6. Run tests/next.sh and show me the result.
+7. Finish with a short list: what you installed, what you changed, what is
+   still missing, and how to undo it. Then tell me to start a new session
+   and run /aad spec <my idea>.
+```
+
 ## Install
 
 ```bash
